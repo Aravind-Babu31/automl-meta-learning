@@ -1,0 +1,9 @@
+dataset_id,name,task_id,n_rows,n_features,n_classes
+1001,mock_dataset_0,2000,3677,17,2
+1002,mock_dataset_1,2001,4010,128,3
+1003,mock_dataset_2,2002,21012,70,2
+1004,mock_dataset_3,2003,15284,27,4
+1005,mock_dataset_4,2004,16333,122,4
+1006,mock_dataset_5,2005,22432,111,5
+1007,mock_dataset_6,2006,16583,12,4
+1008,mock_dataset_7,2007,19011,32,4

@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Project data and outputs
+data/raw/
+data/cache/
+data/*.parquet
+!data/mock/
+mlruns/
+runs/
+results/
+*.joblib

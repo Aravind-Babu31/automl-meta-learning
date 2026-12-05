@@ -1,0 +1,23 @@
+# Shared settings. Changes need the leader's approval and a decision log entry.
+seed: 42
+metric: balanced_accuracy
+cv_folds: 5
+n_jobs: 2                      # keep low for 8 GB laptops
+
+benchmark:
+  suite: OpenML-CC18
+  max_rows: 50000
+  max_features: 200
+  max_classes: 10
+  per_run_timeout_seconds: 300
+  held_out_datasets: 6         # kept untouched until the final experiments
+
+automl:
+  budget_trials: 40
+  top_k: 3
+
+paths:
+  registry: data/dataset_registry.csv
+  results: data/results.parquet
+  meta_features: data/meta_features.parquet
+  runs: runs

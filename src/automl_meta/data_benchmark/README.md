@@ -39,3 +39,4 @@ Draft the registry filter and a loader stub that returns data for one dataset.
 
 Full details for each task (what to do and how) are in the Module Guide PDF in `docs/`.
 File formats and function signatures are in `CONTRACTS.md`.
+Demo test by Harshit

@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import logging
 
-import openml
 import pandas as pd
 
 from automl_meta.config import REPO_ROOT, load_config
@@ -25,6 +24,8 @@ def _fetch_suite_metadata(suite_name: str) -> pd.DataFrame:
     - `list_datasets` reliably provides the dataset `version` and stats
       without downloading the full feature matrix (X, y) for each dataset.
     """
+    import openml
+
     suite = openml.study.get_suite(suite_name)
     task_ids = list(suite.tasks or [])
     if not task_ids:

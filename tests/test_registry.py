@@ -5,9 +5,12 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
+import pytest
 
-from automl_meta.contracts import REGISTRY_COLUMNS
-from automl_meta.data_benchmark import registry
+openml = pytest.importorskip("openml")
+
+from automl_meta.contracts import REGISTRY_COLUMNS  # noqa: E402
+from automl_meta.data_benchmark import registry  # noqa: E402
 
 
 def _make_mock_openml_data() -> tuple[SimpleNamespace, pd.DataFrame, pd.DataFrame]:
@@ -90,9 +93,9 @@ def test_build_registry_filters_deduplicates_and_saves(tmp_path):
     with (
         patch.object(registry, "REPO_ROOT", tmp_path),
         patch.object(registry, "load_config", return_value=fake_cfg),
-        patch.object(registry.openml.study, "get_suite", return_value=suite),
-        patch.object(registry.openml.tasks, "list_tasks", return_value=tasks_df),
-        patch.object(registry.openml.datasets, "list_datasets", return_value=datasets_df),
+        patch.object(openml.study, "get_suite", return_value=suite),
+        patch.object(openml.tasks, "list_tasks", return_value=tasks_df),
+        patch.object(openml.datasets, "list_datasets", return_value=datasets_df),
     ):
         df = registry.build_registry(max_rows=50_000, max_features=200, max_classes=10)
 

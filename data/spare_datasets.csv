@@ -1,0 +1,11 @@
+dataset_id,name,task_id,n_rows,n_features,n_classes
+182,satimage,2074,6430,36,6
+4538,GesturePhaseSegmentationProcessed,14969,9873,32,5
+1053,jm1,3904,10885,21,2
+32,pendigits,32,10992,16,10
+4534,PhishingWebsites,14952,11055,30,2
+1486,nomao,9977,34465,118,2
+41027,jungle_chess_2pcs_raw_endgame_complete,167119,44819,6,3
+1461,bank-marketing,14965,45211,16,2
+151,electricity,219,45312,8,2
+1590,adult,7592,48842,14,2

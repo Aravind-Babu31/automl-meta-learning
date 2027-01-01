@@ -21,3 +21,7 @@ mlruns/
 runs/
 results/
 *.joblib
+
+# Local developer notes
+PROJECT_CHANGES.md
+Team_Guide_AutoML_Meta_Learning.md

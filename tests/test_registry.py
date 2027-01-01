@@ -1,20 +1,18 @@
-"""Unit tests for Module 1 dataset registry builder (mocked OpenML API)."""
+"""Unit tests for Module 1 dataset registry builder (fake openml module for CI)."""
 from __future__ import annotations
 
+import sys
 from types import SimpleNamespace
 from unittest.mock import patch
 
 import pandas as pd
-import pytest
 
-openml = pytest.importorskip("openml")
-
-from automl_meta.contracts import REGISTRY_COLUMNS  # noqa: E402
-from automl_meta.data_benchmark import registry  # noqa: E402
+from automl_meta.contracts import REGISTRY_COLUMNS
+from automl_meta.data_benchmark import registry
 
 
-def _make_mock_openml_data() -> tuple[SimpleNamespace, pd.DataFrame, pd.DataFrame]:
-    """Build small fake OpenML suite, tasks, and datasets tables for testing."""
+def _make_fake_openml() -> SimpleNamespace:
+    """Build a small fake `openml` module so tests run on GitHub CI without openml."""
     suite = SimpleNamespace(tasks=[101, 102, 103, 104, 105, 106])
 
     tasks_df = pd.DataFrame(
@@ -80,22 +78,25 @@ def _make_mock_openml_data() -> tuple[SimpleNamespace, pd.DataFrame, pd.DataFram
             },
         ]
     )
-    return suite, tasks_df, datasets_df
+
+    return SimpleNamespace(
+        study=SimpleNamespace(get_suite=lambda name: suite),
+        tasks=SimpleNamespace(list_tasks=lambda **kwargs: tasks_df),
+        datasets=SimpleNamespace(list_datasets=lambda **kwargs: datasets_df),
+    )
 
 
-def test_build_registry_filters_deduplicates_and_saves(tmp_path):
-    suite, tasks_df, datasets_df = _make_mock_openml_data()
+def test_build_registry_filters_deduplicates_and_saves(tmp_path, monkeypatch):
+    fake_openml = _make_fake_openml()
     fake_cfg = {
         "benchmark": {"suite": "OpenML-CC18"},
         "paths": {"registry": "data/dataset_registry.csv"},
     }
 
+    monkeypatch.setitem(sys.modules, "openml", fake_openml)
     with (
         patch.object(registry, "REPO_ROOT", tmp_path),
         patch.object(registry, "load_config", return_value=fake_cfg),
-        patch.object(openml.study, "get_suite", return_value=suite),
-        patch.object(openml.tasks, "list_tasks", return_value=tasks_df),
-        patch.object(openml.datasets, "list_datasets", return_value=datasets_df),
     ):
         df = registry.build_registry(max_rows=50_000, max_features=200, max_classes=10)
 
